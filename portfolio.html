@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thaddaeus Portfolio - Portfolio</title>
+  <link rel="stylesheet" href="css/portfolio.css"> 
+  <link rel="stylesheet" href="Common styling file/style.css">
+</head>
+
+<body>
+
+  <!-- ✅ Background Music (plays full length, no loop, stops when leaving page) -->
+  <audio id="bgMusic" preload="auto">
+    <source src="Music/Inside_Out_2.mp3" type="audio/mpeg">
+  </audio>
+
+  <nav>
+    <div class="top-nav">
+      <div class="nav-logo">
+        <a href="index.html" class="oval-logo" title="Back to home">
+          <img src="Images/Logo.png" alt="Thaddaeus Logo">
+        </a>
+      </div>
+      <div class="nav-links">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="portfolio.html" class="active">Portfolio</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="skills.html">Skills</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="header">
+      <h1>Portfolios that I will be showing</h1>
+      <p>Here are some of the portfolios that I will be displaying.</p>
+    </div>
+
+    <!-- ✅ UPDATED: Purple visuals panel like your screenshot (3 per row; last centered) -->
+    <div class="portfolio-images-section">
+      <div class="visuals-header">
+        <h2>My completed SEP project - writing test cases</h2>
+        <p>
+          Below are some diagrams / visuals that represent my project by writing test cases
+          - solve the user's time and effort when they want to register for events in the school portal and it gives them easier navigation.  
+        </p>
+      </div>
+
+      <div class="portfolio-images-grid">
+        <a class="pimg" href="Portfolio_Images/Project1_(1).png" target="_blank"><img src="Portfolio_Images/Project1_(1).png" alt="Project1_(1)"></a> 
+        <a class="pimg" href="Portfolio_Images/Project1_(2).png" target="_blank"><img src="Portfolio_Images/Project1_(2).png" alt="Project1_(2)"></a> 
+        <a class="pimg" href="Portfolio_Images/Project1_(3).png" target="_blank"><img src="Portfolio_Images/Project1_(3).png" alt="Project1_(3)"></a> 
+      </div>
+    </div>
+
+    <!-- ===== Your existing cards section (kept as-is) ===== -->
+    <div class="portfolio-supergrid">
+      <a class="card-link item-home" href="Images/Homepage.jpg" target="_blank">
+        <div class="project-card">
+          <img src="Images/Homepage.jpg" alt="Home Page">
+          <h3>Homepage Project</h3>
+          <p>This is my personal homepage, designed for a clean and welcoming first impression.</p>
+        </div>
+      </a>
+
+      <a class="card-link item-about" href="Images/Aboutpage.jpg" target="_blank">
+        <div class="project-card">
+          <img src="Images/Aboutpage.jpg" alt="About Page">
+          <h3>About Me Project</h3>
+          <p>An about page that shares my journey, interests, and skills in a visually attractive way.</p>
+        </div>
+      </a>
+
+      <a class="card-link item-portfolio" href="Images/Portfoliopage.jpg" target="_blank">
+        <div class="project-card">
+          <img src="Images/Portfoliopage.jpg" alt="Portfolio Page">
+          <h3>Portfolio Project</h3>
+          <p>A portfolio page that showcases my coding, design, and creative works in detail.</p>
+        </div>
+      </a>
+
+      <a class="certificate-card-link item-techcamp" href="Images/Image(3).jpg" target="_blank">
+        <div class="certificate-card">
+          <img src="Images/Image(3).jpg" alt="TechCamp Certificate">
+          <h4>TechCamp Certificate</h4>
+          <p>This certificate was awarded to me for successfully completing the Exabytes TechCamp Python for Teens in 2024.</p>
+        </div>
+      </a>
+
+      <a class="card-link item-skills" href="Images/Skillspage.jpg" target="_blank">
+        <div class="project-card">
+          <img src="Images/Skillspage.jpg" alt="Skills Page">
+          <h3>Skills Project</h3>
+          <p>This page summarizes my technical and personal skills, including certifications and tools.</p>
+        </div>
+      </a>
+
+      <a class="certificate-card-link item-kaggle" href="Images/Image(4).jpg" target="_blank">
+        <div class="certificate-card">
+          <img src="Images/Image(4).jpg" alt="Kaggle Certificate">
+          <h4>Kaggle Certificate</h4>
+          <p>This certificate recognizes my successful completion of the Kaggle Python micro-course in 2024.</p>
+        </div>
+      </a>
+
+      <div class="custom-card item-video">
+        <h4>Project Video</h4>
+        <video controls poster="Images/VideoPoster.jpg">
+          <source src="Videos/MusicVisualizationProject.mp4" type="video/mp4">
+        </video>
+        <p>Watch the demo video of my Music Visualization project below.</p>
+      </div>
+
+      <a class="custom-card item-poster-photo" href="Images/Image(2).jpg" target="_blank">
+        <img src="Images/Image(2).jpg" alt="Thaddaeus's poster for one module">
+        <h4>Poster about promoting Korean Wave</h4>
+        <p>This is my poster for promoting Korean Wave. It emphasises the different benefits and disadvantages of Hallyu Wave.</p>
+      </a>
+
+      <div class="scroll-gallery-card item-music">
+        <h4>My Working Part-time Project (What I learn) - Images</h4>
+        <p class="hint">Scroll sideways to view the images.</p>
+
+        <div class="scroll-gallery">
+          <div class="scroll-grid-2x2">
+            <a href="Images/YourImage1.jpeg" target="_blank" title="Work Image 1">
+              <img src="Images/YourImage1.jpeg" alt="Working Part-time Image 1">
+            </a>
+
+            <a href="Images/YourImage2.jpeg" target="_blank" title="Work Image 2">
+              <img src="Images/YourImage2.jpeg" alt="Working Part-time Image 2">
+            </a>
+
+            <a href="Images/YourImage3.jpeg" target="_blank" title="Work Image 3">
+              <img src="Images/YourImage3.jpeg" alt="Working Part-time Image 3">
+            </a>
+
+            <a href="Images/YourImage4.jpeg" target="_blank" title="Work Image 4">
+              <img src="Images/YourImage4.jpeg" alt="Working Part-time Image 4">
+            </a>
+          </div>
+        </div>
+
+        <p class="work-desc">
+          I worked part-time across 16 jobs, which helped me build strong communication skills, teamwork,
+          responsibility, and time management. I also learned to adapt quickly to different working environments
+          and handle tasks under pressure.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <button id="backToTop" title="Back to Top">⬆</button>
+
+  <script>
+    // ===================== MUSIC (NO LOOP, STOP ON LEAVE) =====================
+    const bgMusic = document.getElementById("bgMusic");
+    bgMusic.loop = false;
+    bgMusic.volume = 0.6;
+
+    window.addEventListener("load", async () => {
+      try { await bgMusic.play(); }
+      catch (e) { console.log("Autoplay blocked by browser."); }
+    });
+
+    window.addEventListener("beforeunload", () => {
+      bgMusic.pause();
+      bgMusic.currentTime = 0;
+    });
+
+    // ===================== BACKGROUND SWITCH (YOUR CODE) =====================
+    const bg1 = "url('Images/Rainbow colors.jpg')";
+    const bg2 = "url('Images/Flowers.jpg')";
+    let showingRainbow = true;
+
+    setInterval(() => {
+      document.body.style.backgroundImage = showingRainbow ? bg2 : bg1;
+      showingRainbow = !showingRainbow;
+    }, 5000);
+
+    // ===================== BACK TO TOP (YOUR CODE) =====================
+    const backToTopBtn = document.getElementById("backToTop");
+
+    window.addEventListener("scroll", () => {
+      backToTopBtn.style.display = window.scrollY > 350 ? "block" : "none";
+    });
+
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+
+  <footer style="
+    width: 100%;
+    background: #f2f2f2;
+    text-align: center;
+    padding: 22px 0 20px 0;
+    color: #222;
+    font-size: 1.19rem;
+    letter-spacing: 0.02em;
+    box-shadow: 0 -1px 7px rgba(0,0,0,0.06);
+    margin-top: 80px;
+  ">
+    &copy; 2026 Thaddaeus Hong. All rights reserved.
+  </footer>
+</body>
+</html> 

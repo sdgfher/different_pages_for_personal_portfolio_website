@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thaddaeus Portfolio - About Me</title> 
+  <link rel="stylesheet" href="css/about.css"> 
+  <link rel="stylesheet" href="Common styling file/style.css">
+</head>
+
+<body>
+
+  <!-- ✅ Background Music (plays full length, no loop, stops when leaving page) -->
+  <audio id="bgMusic" preload="auto">
+    <source src="Music/Lilo_and_Stitch.mp3" type="audio/mpeg">
+  </audio>
+
+  <nav>
+    <div class="top-nav">
+      <div class="nav-logo">
+        <a href="index.html" class="oval-logo" title="Back to home">
+          <img src="Images/Logo.png" alt="Thaddaeus Logo">
+        </a>
+      </div>
+
+      <div class="nav-links">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html" class="active">About</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="skills.html">Skills</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="header">
+      <h1>Positive and Optimistic Thad</h1>
+      <p>Travel isn't always pretty, it isn't always comfortable. But that's okay. The journey changes you - my favorite quote that I always remember.</p>
+    </div>
+
+    <div class="about-me-section">
+      <div class="about-me-text">
+        <h2>I am a Creative Designer and Developer (My Strengths)</h2>
+        <p>I am a visual designer with a passion for creating beautiful and functional digital experiences. My work combines technical skills with artistic vision to deliver solutions that communicate effectively and delight users.</p>
+        <p>Currently based in Singapore, I specialize in UI/UX design, illustration, and front-end development. I believe good design should be both aesthetically pleasing and highly functional.</p>
+      </div>
+
+      <div class="about-me-image">
+        <img id="carousel-img" src="Images/Main_illustration.jpeg" alt="Thaddaeus Creative Design Work">
+        <div class="carousel-arrows">
+          <button class="arrow-btn" id="left-arrow" title="Previous">&#8592;</button>
+          <button class="arrow-btn" id="right-arrow" title="Next">&#8594;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ✅ TEXT BEFORE THE 3 CARDS -->
+    <div class="interests-intro">
+      <h2>My Interests & Lifestyle</h2>
+      <p>Here are 3 things that describe my hobbies and what I love to do.</p>
+    </div>
+
+    <!-- ✅ 3 CARDS -->
+    <div class="interests">
+      <!-- Bubble Tea -->
+      <div class="interest-card">
+        <div class="interest-icon">🧋</div>
+        <h3>Bubble Tea Junkie</h3>
+
+        <div class="mini-slideshow">
+          <img id="bubbleSlide" src="Images_for_about_page/bubble1.jpeg" alt="Bubble tea">
+        </div>
+
+        <p>Firstly, my favorite hobby is drinking bubble tea every day, very addicted to it.</p>
+
+        <!-- ✅ arrows placed AFTER the paragraph -->
+        <div class="mini-arrows">
+          <button class="mini-arrow" id="bubbleLeft" aria-label="Previous bubble tea image">&#8592;</button>
+          <button class="mini-arrow" id="bubbleRight" aria-label="Next bubble tea image">&#8594;</button>
+        </div>
+      </div>
+
+      <!-- Bicycle -->
+      <div class="interest-card">
+        <div class="interest-icon">🚴</div>
+        <h3>Bicycle Aficionado</h3>
+
+        <div class="mini-slideshow">
+          <img id="bikeSlide" src="Images_for_about_page/bike1.jpeg" alt="Cycling">
+        </div>
+
+        <p>Secondly, I love cycling with friends and especially covering long distances to feel fulfilled and engaged.</p>
+
+        <div class="mini-arrows">
+          <button class="mini-arrow" id="bikeLeft" aria-label="Previous bicycle image">&#8592;</button>
+          <button class="mini-arrow" id="bikeRight" aria-label="Next bicycle image">&#8594;</button>
+        </div>
+      </div>
+
+      <!-- Games -->
+      <div class="interest-card">
+        <div class="interest-icon">🎮</div>
+        <h3>Remote Games Enjoyer</h3>
+
+        <div class="mini-slideshow">
+          <img id="gameSlide" src="Images_for_about_page/game1.jpeg" alt="Gaming">
+        </div>
+
+        <p>Thirdly, I love playing remote control games and spending time alone enjoying, putting stress and anxiety away for a period of time.</p>
+
+        <div class="mini-arrows">
+          <button class="mini-arrow" id="gameLeft" aria-label="Previous game image">&#8592;</button>
+          <button class="mini-arrow" id="gameRight" aria-label="Next game image">&#8594;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ✅ NEW: 9 images at the bottom (3x3) -->
+    <div class="lifestyle-section">
+      <h2>My Personality</h2>
+      <p>Below are some diagrams / visuals that represent my brainstormed ideas by drawing activity and use case diagrams - process of brainstorming</p>
+
+      <div class="diagram-grid">
+        <div class="diagram-item"><img src="Images_for_about_page/interest1_(1).png" alt="interest1_(1)"></div>
+        <div class="diagram-item"><img src="Images_for_about_page/interest1_(2).png" alt="interest1_(2)"></div>
+        <div class="diagram-item"><img src="Images_for_about_page/interest1_(3).png" alt="interest1_(3)"></div>
+
+        <div class="diagram-item"><img src="Images_for_about_page/interest1_(4).png" alt="interest1_(4)"></div>
+        <div class="diagram-item"><img src="Images_for_about_page/interest1_(5).png" alt="interest1_(5)"></div>
+        <div class="diagram-item"><img src="Images_for_about_page/interest1_(6).png" alt="interest1_(6)"></div>
+
+        <div class="diagram-item"><img src="Images_for_about_page/interest1_(7).png" alt="interest1_(7)"></div>
+        <div class="diagram-item"><img src="Images_for_about_page/interest1_(8).png" alt="interest1_(8)"></div>
+        <div class="diagram-item"><img src="Images_for_about_page/interest1_(9).png" alt="interest1_(9)"></div>
+      </div>
+    </div>
+
+    <div class="quote-section">
+      <p class="quote">"The journey changes you - my most favorite quote that I always remember and it is always my life motto"</p>
+      <p class="quote-author">- Anthony Bourdain</p>
+    </div>
+
+    <div class="newsletter">
+      <h2>JOIN MY POSITIVE, OPTIMISTIC THAD's ACCOUNT</h2>
+      <p>PLEASE subscribe to my newsletter to get more information. I will be sharing some life quotes and life motto every day in my newsletter</p>
+      <a href="mailto:thadhong07@gmail.com?subject=NewsletterSubscription&body=Pleasesubscribemetoyournewsletter!" class="subscribe-btn">
+        SUBSCRIBE NOW
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 Thaddaeus Hong. All rights reserved.</p>
+  </footer>
+
+  <button id="backToTop" class="back-to-top" title="Back to top">↑</button>
+
+  <script>
+    // ===================== MUSIC (NO LOOP, STOP ON LEAVE) =====================
+    const bgMusic = document.getElementById("bgMusic");
+    bgMusic.loop = false;
+    bgMusic.volume = 0.6;
+
+    window.addEventListener("load", async () => {
+      try { await bgMusic.play(); }
+      catch (e) { console.log("Autoplay blocked by browser."); }
+    });
+
+    window.addEventListener("beforeunload", () => {
+      bgMusic.pause();
+      bgMusic.currentTime = 0;
+    });
+
+    // ===================== MAIN ABOUT CAROUSEL =====================
+    const carouselImages = [
+      "Images/Main_illustration.jpeg",
+      "Images/Image1.jpeg",
+      "Images/Image2.jpeg",
+      "Images/Image3.jpeg",
+      "Images/Image4.jpeg",
+      "Images/Image(5).jpeg",
+      "Images/Image(6).jpeg",
+      "Images/Image(7).jpeg"
+    ];
+
+    let currentIdx = 0;
+    const img = document.getElementById('carousel-img');
+    let timer;
+
+    function showImage(idx) {
+      img.style.opacity = 0;
+      setTimeout(() => {
+        img.src = carouselImages[idx];
+        img.onload = () => { img.style.opacity = 1; }
+      }, 200);
+    }
+
+    function nextImage() { currentIdx = (currentIdx + 1) % carouselImages.length; showImage(currentIdx); resetTimer(); }
+    function prevImage() { currentIdx = (currentIdx - 1 + carouselImages.length) % carouselImages.length; showImage(currentIdx); resetTimer(); }
+
+    function resetTimer() {
+      clearInterval(timer);
+      timer = setInterval(nextImage, 5000);
+    }
+
+    document.getElementById('right-arrow').onclick = nextImage;
+    document.getElementById('left-arrow').onclick = prevImage;
+    timer = setInterval(nextImage, 5000);
+
+    // ===================== BACKGROUND SWITCH =====================
+    const backgrounds = [
+      "url('Images/background-color.jpg')",
+      "url('Images/changed-color.jpg')"
+    ];
+    let bgIdx = 0;
+    setInterval(() => {
+      bgIdx = 1 - bgIdx;
+      document.body.style.backgroundImage = backgrounds[bgIdx];
+    }, 5000);
+
+    // ===================== BACK TO TOP =====================
+    const backBtn = document.getElementById("backToTop");
+    window.addEventListener("scroll", () => {
+      backBtn.style.display = window.scrollY > 350 ? "flex" : "none";
+    });
+    backBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // ===================== ✅ 3 CARD SLIDESHOWS (AUTO 5s + ARROWS) =====================
+    const bubbleImgs = [
+      "Images_for_about_page/bubble1.jpeg",
+      "Images_for_about_page/bubble2.jpeg",
+      "Images_for_about_page/bubble3.jpeg"
+    ];
+
+    const bikeImgs = [
+      "Images_for_about_page/bike1.jpeg",
+      "Images_for_about_page/bike2.jpeg",
+      "Images_for_about_page/bike3.jpeg"
+    ];
+
+    const gameImgs = [
+      "Images_for_about_page/game1.jpeg",
+      "Images_for_about_page/game2.jpeg",
+      "Images_for_about_page/game3.jpeg"
+    ];
+
+    function miniCarousel(imgEl, imgs, leftBtn, rightBtn) {
+      let idx = 0;
+      let t = null;
+
+      function show(i) {
+        imgEl.style.opacity = 0.18;
+        setTimeout(() => {
+          imgEl.src = imgs[i];
+          imgEl.onload = () => { imgEl.style.opacity = 1; };
+        }, 120);
+      }
+
+      function next() { idx = (idx + 1) % imgs.length; show(idx); }
+      function prev() { idx = (idx - 1 + imgs.length) % imgs.length; show(idx); }
+
+      function reset() {
+        clearInterval(t);
+        t = setInterval(next, 5000);
+      }
+
+      leftBtn.addEventListener("click", () => { prev(); reset(); });
+      rightBtn.addEventListener("click", () => { next(); reset(); });
+
+      show(idx);
+      reset();
+    }
+
+    miniCarousel(
+      document.getElementById("bubbleSlide"),
+      bubbleImgs,
+      document.getElementById("bubbleLeft"),
+      document.getElementById("bubbleRight")
+    );
+
+    miniCarousel(
+      document.getElementById("bikeSlide"),
+      bikeImgs,
+      document.getElementById("bikeLeft"),
+      document.getElementById("bikeRight")
+    );
+
+    miniCarousel(
+      document.getElementById("gameSlide"),
+      gameImgs,
+      document.getElementById("gameLeft"),
+      document.getElementById("gameRight")
+    );
+  </script>
+</body>
+</html> 

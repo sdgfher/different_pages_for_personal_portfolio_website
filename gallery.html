@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thaddaeus Portfolio - Gallery</title> 
+  <link rel="stylesheet" href="css/gallery.css"> 
+  <link rel="stylesheet" href="Common styling file/style.css">
+</head>
+
+<body>
+
+  <!-- ✅ Background Music (full length, no loop, stop when leaving Gallery page) -->
+  <audio id="bgMusic" preload="auto">
+    <source src="Music/Wish.mp3" type="audio/mpeg">
+  </audio>
+
+  <nav>
+    <div class="top-nav">
+      <div class="nav-logo">
+        <a href="index.html" class="oval-logo" title="Back to home">
+          <img src="Images/Logo.png" alt="Thaddaeus Logo">
+        </a>
+      </div>
+      <div class="nav-links">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="skills.html">Skills</a></li>
+          <li><a href="gallery.html" class="active">Gallery</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="gallery-header-section">
+    <div class="gallery-header-title">Explore My Gallery</div>
+    <div class="gallery-header-desc">
+      Click the arrows or wait 5 seconds to see more photos in each category.
+    </div>
+  </div>
+
+  <div class="gallery-cards-container">
+    <!-- Card 1: Family Moments -->
+    <div class="gallery-card">
+      <div class="gallery-card-img-wrap">
+        <img class="gallery-card-img" id="family-img" src="Gallery/Family_moments.jpeg" alt="Family Moments">
+      </div>
+      <div class="gallery-card-arrows-row">
+        <button class="gallery-card-arrow" id="family-left">&#8592;</button>
+        <button class="gallery-card-arrow" id="family-right">&#8594;</button>
+      </div>
+      <div class="gallery-card-title">Family Moments</div>
+      <div class="gallery-card-desc">
+        Cherished memories with my family and friends. 49 photos capturing love, laughter, celebrations, and togetherness.
+      </div>
+    </div>
+
+    <!-- Card 2: Overseas Trip -->
+    <div class="gallery-card">
+      <div class="gallery-card-img-wrap">
+        <img class="gallery-card-img" id="overseas-img" src="Gallery/Overseas_trip.jpeg" alt="Overseas Trip">
+      </div>
+      <div class="gallery-card-arrows-row">
+        <button class="gallery-card-arrow" id="overseas-left">&#8592;</button>
+        <button class="gallery-card-arrow" id="overseas-right">&#8594;</button>
+      </div>
+      <div class="gallery-card-title">Overseas Trip</div>
+      <div class="gallery-card-desc">
+        Adventures from my journeys abroad. 31 snapshots from my favorite overseas travels and discoveries.
+      </div>
+    </div>
+
+    <!-- Card 3: Teacher -->
+    <div class="gallery-card">
+      <div class="gallery-card-img-wrap">
+        <img class="gallery-card-img" id="teacher-img" src="Gallery/Teacher.jpeg" alt="Teacher Moments">
+      </div>
+      <div class="gallery-card-arrows-row">
+        <button class="gallery-card-arrow" id="teacher-left">&#8592;</button>
+        <button class="gallery-card-arrow" id="teacher-right">&#8594;</button>
+      </div>
+      <div class="gallery-card-title">Teacher</div>
+      <div class="gallery-card-desc">
+        Thankful for my outside choir teacher. 5 special photos showing mentorship, learning, and memorable moments.
+      </div>
+    </div>
+
+    <!-- Card 4: Graduation Day -->
+    <div class="gallery-card">
+      <div class="gallery-card-img-wrap">
+        <img class="gallery-card-img" id="graduation-img" src="Gallery/Graduation_day.jpeg" alt="Graduation Day">
+      </div>
+      <div class="gallery-card-arrows-row">
+        <button class="gallery-card-arrow" id="graduation-left">&#8592;</button>
+        <button class="gallery-card-arrow" id="graduation-right">&#8594;</button>
+      </div>
+      <div class="gallery-card-title">Graduation Day</div>
+      <div class="gallery-card-desc">
+        My big milestone of finishing secondary school. 5 photos from a memorable graduation day filled with joy, friends, families and new beginning of my poly life.
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      © 2026 Thaddaeus Hong. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- ✅ Back to Top button -->
+  <button id="backToTop" title="Back to Top">⬆</button>
+
+  <script>
+    // ===================== ✅ MUSIC: AUTOPLAY, FULL LENGTH, STOP ON LEAVE =====================
+    const bgMusic = document.getElementById("bgMusic");
+    bgMusic.loop = false;
+    bgMusic.volume = 0.6;
+
+    window.addEventListener("load", async () => {
+      try { await bgMusic.play(); }
+      catch (e) { console.log("Autoplay blocked by browser."); }
+    });
+
+    window.addEventListener("beforeunload", () => {
+      bgMusic.pause();
+      bgMusic.currentTime = 0;
+    });
+
+    // ===================== ✅ BACK TO TOP BUTTON =====================
+    const backToTopBtn = document.getElementById("backToTop");
+
+    window.addEventListener("scroll", () => {
+      backToTopBtn.style.display = window.scrollY > 350 ? "block" : "none";
+    });
+
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // ===================== GALLERY SLIDESHOWS =====================
+    const familyImgs = [
+      'Gallery/Family_moments.jpeg',
+      'Gallery/Family_moments(1).jpeg','Gallery/Family_moments(2).jpeg','Gallery/Family_moments(3).jpeg','Gallery/Family_moments(4).jpeg',
+      'Gallery/Family_moments(5).jpeg','Gallery/Family_moments(6).jpeg','Gallery/Family_moments(7).jpeg','Gallery/Family_moments(8).jpeg',
+      'Gallery/Family_moments(9).jpeg','Gallery/Family_moments(10).jpeg','Gallery/Family_moments(11).jpeg','Gallery/Family_moments(12).jpeg',
+      'Gallery/Family_moments(13).jpeg','Gallery/Family_moments(14).jpeg','Gallery/Family_moments(15).jpeg','Gallery/Family_moments(16).jpeg',
+      'Gallery/Family_moments(17).jpeg','Gallery/Family_moments(18).jpeg','Gallery/Family_moments(19).jpeg','Gallery/Family_moments(20).jpeg',
+      'Gallery/Family_moments(21).jpeg','Gallery/Family_moments(22).jpeg','Gallery/Family_moments(23).jpeg','Gallery/Family_moments(24).jpeg',
+      'Gallery/Family_moments(25).jpeg','Gallery/Family_moments(26).jpeg','Gallery/Family_moments(27).jpeg','Gallery/Family_moments(28).jpeg',
+      'Gallery/Family_moments(29).jpeg','Gallery/Family_moments(30).jpeg','Gallery/Family_moments(31).jpeg','Gallery/Family_moments(32).jpeg',
+      'Gallery/Family_moments(33).jpeg','Gallery/Family_moments(34).jpeg','Gallery/Family_moments(35).jpeg','Gallery/Family_moments(36).jpeg',
+      'Gallery/Family_moments(37).jpeg','Gallery/Family_moments(38).jpeg','Gallery/Family_moments(39).jpeg','Gallery/Family_moments(40).jpeg',
+      'Gallery/Family_moments(41).jpeg','Gallery/Family_moments(42).jpeg','Gallery/Family_moments(43).jpeg','Gallery/Family_moments(44).jpeg',
+      'Gallery/Family_moments(45).jpeg','Gallery/Family_moments(46).jpeg','Gallery/Family_moments(47).jpeg','Gallery/Family_moments(48).jpeg'
+    ];
+
+    const overseasImgs = [
+      'Gallery/Overseas_trip.jpeg',
+      'Gallery/Overseas_trip(1).jpeg','Gallery/Overseas_trip(2).jpeg','Gallery/Overseas_trip(3).jpeg','Gallery/Overseas_trip(4).jpeg',
+      'Gallery/Overseas_trip(5).jpeg','Gallery/Overseas_trip(6).jpeg','Gallery/Overseas_trip(7).jpeg','Gallery/Overseas_trip(8).jpeg',
+      'Gallery/Overseas_trip(9).jpeg','Gallery/Overseas_trip(10).jpeg','Gallery/Overseas_trip(11).jpeg','Gallery/Overseas_trip(12).jpeg',
+      'Gallery/Overseas_trip(13).jpeg','Gallery/Overseas_trip(14).jpeg','Gallery/Overseas_trip(15).jpeg','Gallery/Overseas_trip(16).jpeg',
+      'Gallery/Overseas_trip(17).jpeg','Gallery/Overseas_trip(18).jpeg','Gallery/Overseas_trip(19).jpeg','Gallery/Overseas_trip(20).jpeg',
+      'Gallery/Overseas_trip(21).jpeg','Gallery/Overseas_trip(22).jpeg','Gallery/Overseas_trip(23).jpeg','Gallery/Overseas_trip(24).jpeg',
+      'Gallery/Overseas_trip(25).jpeg','Gallery/Overseas_trip(26).jpeg','Gallery/Overseas_trip(27).jpeg','Gallery/Overseas_trip(28).jpeg',
+      'Gallery/Overseas_trip(29).jpeg','Gallery/Overseas_trip(30).jpeg'
+    ];
+
+    const teacherImgs = [
+      'Gallery/Teacher.jpeg',
+      'Gallery/Teacher(1).jpeg','Gallery/Teacher(2).jpeg','Gallery/Teacher(3).jpeg','Gallery/Teacher(4).jpeg'
+    ];
+
+    const graduationImgs = [
+      'Gallery/Graduation_day.jpeg',
+      'Gallery/Graduation_day(1).jpeg','Gallery/Graduation_day(2).jpeg','Gallery/Graduation_day(3).jpeg','Gallery/Graduation_day(4).jpeg'
+    ];
+
+    function galleryCarousel(imgEl, imgs, leftBtn, rightBtn) {
+      let idx = 0, timer;
+      function show(idxVal) {
+        imgEl.style.opacity = 0.13;
+        setTimeout(() => {
+          imgEl.src = imgs[idxVal];
+          imgEl.onload = () => { imgEl.style.opacity = 1; }
+        }, 120);
+      }
+      function next() { idx = (idx + 1) % imgs.length; show(idx); }
+      function prev() { idx = (idx - 1 + imgs.length) % imgs.length; show(idx); }
+      function resetTimer() {
+        clearInterval(timer);
+        timer = setInterval(next, 5000);
+      }
+      leftBtn.onclick = () => { prev(); resetTimer(); };
+      rightBtn.onclick = () => { next(); resetTimer(); };
+      resetTimer();
+    }
+
+    galleryCarousel(document.getElementById('family-img'), familyImgs, document.getElementById('family-left'), document.getElementById('family-right'));
+    galleryCarousel(document.getElementById('overseas-img'), overseasImgs, document.getElementById('overseas-left'), document.getElementById('overseas-right'));
+    galleryCarousel(document.getElementById('teacher-img'), teacherImgs, document.getElementById('teacher-left'), document.getElementById('teacher-right'));
+    galleryCarousel(document.getElementById('graduation-img'), graduationImgs, document.getElementById('graduation-left'), document.getElementById('graduation-right'));
+
+    const backgrounds = ["url('Gallery/Background.jpg')", "url('Gallery/Background-color.jpg')"];
+    let bgIdx = 0;
+    setInterval(() => {
+      bgIdx = (bgIdx + 1) % backgrounds.length;
+      document.body.style.backgroundImage = backgrounds[bgIdx];
+    }, 5000);
+  </script>
+</body>
+</html> 

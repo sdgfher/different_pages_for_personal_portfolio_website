@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thaddaeus Portfolio - Contact</title> 
+  <link rel="stylesheet" href="css/contact.css"> 
+  <link rel="stylesheet" href="Common styling file/style.css">
+</head>
+
+<body>
+
+  <!-- ✅ Background Music (plays full length, no loop, stops when leaving page) -->
+  <audio id="bgMusic" preload="auto">
+    <!-- CHANGE THIS FILE NAME -->
+    <source src="Music/ROSE.mp3" type="audio/mpeg">
+  </audio>
+
+  <nav>
+    <div class="top-nav">
+      <div class="nav-logo">
+        <a href="index.html" class="oval-logo" title="Back to home">
+          <img src="Images/Logo.png" alt="Thaddaeus Logo">
+        </a>
+      </div>
+      <div class="nav-links">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+          <li><a href="skills.html">Skills</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="header">
+      <h1>Contact Me</h1>
+      <p>Feel free to reach out to me for collaborations, feedback, just to say hello and if you want to find out more things about me!</p>
+    </div>
+
+    <div class="contact-details-card">
+      <h2>Contact Details</h2>
+      <p><strong>Name:</strong> Thaddaeus Hong</p>
+      <p><strong>Email:</strong> Thadhong07@gmail.com</p>
+      <p><strong>Mobile:</strong> +65 8757 5286</p>
+      <p><strong>Location:</strong> Singapore</p>
+    </div>
+
+    <div class="contact-form-card">
+      <h2>Send Me a Message</h2>
+
+      <form id="contactForm" method="POST" action="https://jkorpela.fi/cgi-bin/echo.cgi" novalidate>
+        <div>
+          <label for="name">Name *</label>
+          <input type="text" id="name" name="name" placeholder="e.g. Thaddaeus Hong" required>
+          <div class="error-msg" id="nameError">Please enter your FULL NAME (at least 2 words, letters only).</div>
+        </div>
+
+        <div>
+          <label for="mobile">Mobile Number *</label>
+          <input type="tel" id="mobile" name="mobile" placeholder="e.g. +65 8757 5286" required>
+          <div class="error-msg" id="mobileError">Mobile number must start with +65 and be 8 digits (e.g. +65 8757 5286).</div>
+        </div>
+
+        <div>
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" name="email" placeholder="e.g. you@gmail.com" required>
+          <div class="error-msg" id="emailError">Email must end with @gmail.com, @hotmail.com, or @nyp.edu.sg.</div>
+        </div>
+
+        <div>
+          <label for="dob">Date of Birth *</label>
+          <input type="date" id="dob" name="dob" required>
+          <div class="error-msg" id="dobError">Date of Birth must be BEFORE 11 Feb 2026 (cannot be after).</div>
+        </div>
+
+        <div class="row-flex">
+          <label for="comments">Comments/Feedback</label>
+          <textarea id="comments" name="comments" placeholder="Your comments or feedback"></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">Send</button>
+      </form>
+    </div>
+
+    <div class="social-section">
+      <div class="social-info-text">Connect with me directly on social media!!!</div>
+      <div class="social-cards-grid">
+        <a class="social-card-link" href="https://discord.com/channels/@me" target="_blank" title="Discord">
+          <div class="social-card">
+            <img src="Instagram_icons/discord.png" alt="Discord Icon">
+            <div class="social-title">Discord</div>
+            <div class="social-desc">@thaddy5587</div>
+          </div>
+        </a>
+        <a class="social-card-link" href="https://www.instagram.com/i_love_sushiye?igsh=OHQzYjk0anI2b3Yw&utm_source=qr" target="_blank" title="Instagram">
+          <div class="social-card">
+            <img src="Instagram_icons/instagram.png" alt="Instagram Icon">
+            <div class="social-title">Instagram</div>
+            <div class="social-desc">@i_love_sushiye</div>
+          </div>
+        </a>
+        <a class="social-card-link" href="https://web.telegram.org/k/" target="_blank" title="Telegram">
+          <div class="social-card">
+            <img src="Instagram_icons/telegram.png" alt="Telegram Icon">
+            <div class="social-title">Telegram</div>
+            <div class="social-desc">@Bubble_tea12</div>
+          </div>
+        </a>
+        <a class="social-card-link" href="https://web.whatsapp.com/" target="_blank" title="WhatsApp">
+          <div class="social-card">
+            <img src="Instagram_icons/whatsapp.png" alt="WhatsApp Icon">
+            <div class="social-title">WhatsApp</div>
+            <div class="social-desc">+65 8757 5286</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <button id="backToTop" title="Back to Top">⬆</button>
+
+  <script>
+    // ===================== MUSIC (FULL LENGTH, STOP ON LEAVE) =====================
+    const bgMusic = document.getElementById("bgMusic");
+    bgMusic.loop = false;     // full length
+    bgMusic.volume = 0.6;
+
+    // Try to autoplay when Contact page loads (may be blocked by browser)
+    window.addEventListener("load", async () => {
+      try {
+        await bgMusic.play();
+      } catch (e) {
+        console.log("Autoplay blocked by browser.");
+      }
+    });
+
+    // Stop music when leaving the page (contact -> skills etc.)
+    window.addEventListener("beforeunload", () => {
+      bgMusic.pause();
+      bgMusic.currentTime = 0;
+    });
+
+    // ===================== Background switch =====================
+    const bg1 = "url('Images/Different-colors.jpg')";
+    const bg2 = "url('Images/Waves.jpg')";
+    let showingColors = true;
+    setInterval(() => {
+      document.body.style.backgroundImage = showingColors ? bg2 : bg1;
+      showingColors = !showingColors;
+    }, 5000);
+
+    // ===================== Back to top =====================
+    const backToTopBtn = document.getElementById("backToTop");
+    window.addEventListener("scroll", () => {
+      backToTopBtn.style.display = window.scrollY > 350 ? "block" : "none";
+    });
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // ===================== Form validation =====================
+    const form = document.getElementById("contactForm");
+    const nameInput = document.getElementById("name");
+    const mobileInput = document.getElementById("mobile");
+    const emailInput = document.getElementById("email");
+    const dobInput = document.getElementById("dob");
+
+    const nameError = document.getElementById("nameError");
+    const mobileError = document.getElementById("mobileError");
+    const emailError = document.getElementById("emailError");
+    const dobError = document.getElementById("dobError");
+
+    // Cutoff date: 11 Feb 2026
+    const cutoffDate = new Date("2026-02-11T00:00:00");
+
+    function setValid(inputEl, errorEl) {
+      inputEl.classList.remove("invalid");
+      errorEl.style.display = "none";
+    }
+    function setInvalid(inputEl, errorEl) {
+      inputEl.classList.add("invalid");
+      errorEl.style.display = "block";
+    }
+
+    function validateName() {
+      const value = nameInput.value.trim();
+      const fullNamePattern = /^[A-Za-z]+(?:\s+[A-Za-z]+)+$/;
+      if (!fullNamePattern.test(value)) {
+        setInvalid(nameInput, nameError);
+        return false;
+      }
+      setValid(nameInput, nameError);
+      return true;
+    }
+
+    // Mobile: must start with +65 and then 8 digits; allow optional spaces: +65 87575286 or +65 8757 5286
+    function validateMobile() {
+      const value = mobileInput.value.trim();
+      const sgMobilePattern = /^\+65\s?\d{4}\s?\d{4}$/;
+      if (!sgMobilePattern.test(value)) {
+        setInvalid(mobileInput, mobileError);
+        return false;
+      }
+      setValid(mobileInput, mobileError);
+      return true;
+    }
+
+    function validateEmail() {
+      const value = emailInput.value.trim().toLowerCase();
+      const ok = value.endsWith("@gmail.com") || value.endsWith("@hotmail.com") || value.endsWith("@nyp.edu.sg");
+      if (!ok) {
+        setInvalid(emailInput, emailError);
+        return false;
+      }
+      setValid(emailInput, emailError);
+      return true;
+    }
+
+    // DOB must be BEFORE 11 Feb 2026 (cannot be after). This allows 11 Feb 2026 itself.
+    function validateDOB() {
+      const value = dobInput.value;
+      if (!value) {
+        setInvalid(dobInput, dobError);
+        return false;
+      }
+      const selected = new Date(value + "T00:00:00");
+      if (selected > cutoffDate) {
+        setInvalid(dobInput, dobError);
+        return false;
+      }
+      setValid(dobInput, dobError);
+      return true;
+    }
+
+    // Live validation
+    nameInput.addEventListener("input", validateName);
+    mobileInput.addEventListener("input", validateMobile);
+    emailInput.addEventListener("input", validateEmail);
+    dobInput.addEventListener("change", validateDOB);
+
+    form.addEventListener("submit", (e) => {
+      const okName = validateName();
+      const okMobile = validateMobile();
+      const okEmail = validateEmail();
+      const okDob = validateDOB();
+
+      if (!(okName && okMobile && okEmail && okDob)) {
+        e.preventDefault();
+        const firstInvalid = document.querySelector(".invalid");
+        if (firstInvalid) {
+          firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+          firstInvalid.focus();
+        }
+      }
+    });
+  </script>
+
+  <footer style="
+    width: 100%;
+    background: #f2f2f2;
+    text-align: center;
+    padding: 22px 0 20px 0;
+    color: #222;
+    font-size: 1.19rem;
+    letter-spacing: 0.02em;
+    box-shadow: 0 -1px 7px rgba(0,0,0,0.06);
+    margin-top: 80px;
+  ">
+    &copy; 2026 Thaddaeus Hong. All rights reserved.
+  </footer>
+</body>
+</html>

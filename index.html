@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thaddaeus Portfolio - Home</title> 
+  <link rel="stylesheet" href="css/index.css"> 
+  <link rel="stylesheet" href="Common styling file/style.css">
+</head> 
+
+<body>
+
+  <!-- ✅ Background Music (no loop, plays full length) -->
+  <audio id="bgMusic" preload="auto">
+    <source src="Music/Zootopia_2.mp3" type="audio/mpeg">
+  </audio>
+
+  <button id="musicBtn" title="Play music">▶ Play Music</button>
+
+  <header class="main-header">
+    <div class="nav-container">
+      <a href="index.html" class="oval-logo" title="Back to home">
+        <img src="Images/Logo.png" alt="Thaddaeus Logo">
+      </a>
+      <nav>
+        <div class="nav-links">
+          <a href="index.html" class="active">Home</a>
+          <a href="about.html">About</a>
+          <a href="portfolio.html">Portfolio</a>
+          <a href="contact.html">Contact</a>
+          <a href="skills.html">Skills</a> 
+          <a href="gallery.html">Gallery</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="homepage-section" style="margin-bottom:24px;">
+      <div class="homepage-image">
+        <img id="main-img" src="Images/Image.jpg" alt="Thaddaeus profile photo">
+        <div class="homepage-arrows">
+          <button class="arrow-btn" id="main-prev">&#8592;</button>
+          <button class="arrow-btn" id="main-next">&#8594;</button>
+        </div>
+      </div>
+      <div class="homepage-text">
+        <h1>Hello, I'm Thaddaeus</h1>
+        <p>
+          I am talented in both coding and designing. I aspire to be a professional software developer who creates beautiful and functional digital and mobile app experiences. I also love travelling as travelling will teach me a lot of life skills.
+        </p>
+      </div>
+    </div>
+
+    <div class="section-title">What I love to do during my free time</div>
+    <div class="card-grid">
+      <div class="love-card" id="food-card">
+        <div class="card-media" id="food-media"></div>
+        <div class="card-arrows">
+          <button class="arrow-btn" id="food-prev">&#8592;</button>
+          <button class="arrow-btn" id="food-next">&#8594;</button>
+        </div>
+        <div class="card-title">Love Eating Food</div>
+        <div class="card-desc">I enjoy exploring unique cuisines, eating good food, and discovering new tastes with friends and family!</div>
+      </div>
+
+      <div class="love-card" id="cell-card">
+        <div class="card-media" id="cell-media"></div>
+        <div class="card-arrows">
+          <button class="arrow-btn" id="cell-prev">&#8592;</button>
+          <button class="arrow-btn" id="cell-next">&#8594;</button>
+        </div>
+        <div class="card-title">Love Bonding With My Cell Group</div>
+        <div class="card-desc">My cell group is my second family. We share life, joy, laughter, outings, and grow together!</div>
+      </div>
+
+      <div class="love-card" id="cafe-card">
+        <div class="card-media" id="cafe-media"></div>
+        <div class="card-arrows">
+          <button class="arrow-btn" id="cafe-prev">&#8592;</button>
+          <button class="arrow-btn" id="cafe-next">&#8594;</button>
+        </div>
+        <div class="card-title">Love Hopping Cafes</div>
+        <div class="card-desc">I love spending time in beautiful cafes, enjoying great coffee, and relaxing atmospheres.</div>
+      </div>
+
+      <div class="love-card" id="nature-card">
+        <div class="card-media" id="nature-media"></div>
+        <div class="card-arrows">
+          <button class="arrow-btn" id="nature-prev">&#8592;</button>
+          <button class="arrow-btn" id="nature-next">&#8594;</button>
+        </div>
+        <div class="card-title">Love Exploring Nature</div>
+        <div class="card-desc">Nature walks and adventures are my escape. I find peace and inspiration in the beauty of the outdoors.</div>
+      </div>
+    </div>
+  </div>
+
+  <footer style="width: 100%;background: #f2f2f2;text-align: center;padding: 22px 0 20px 0;color: #222;font-size: 1.19rem;letter-spacing: 0.02em;box-shadow: 0 -1px 7px rgba(0,0,0,0.06);margin-top: 80px;">
+    &copy; 2026 Thaddaeus Hong. All rights reserved.
+  </footer>
+
+  <!-- ✅ Back to Top button -->
+  <button id="backToTop" title="Back to Top">⬆</button>
+
+  <script>
+    // ===================== MUSIC LOGIC =====================
+    const bgMusic = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+
+    bgMusic.loop = false;
+    bgMusic.volume = 0.6;
+
+    async function tryAutoPlay() {
+      try {
+        await bgMusic.play();
+        musicBtn.style.display = "none";
+      } catch (err) {
+        musicBtn.style.display = "block";
+      }
+    }
+
+    window.addEventListener("load", tryAutoPlay);
+
+    musicBtn.addEventListener("click", async () => {
+      try {
+        await bgMusic.play();
+        musicBtn.style.display = "none";
+      } catch (e) {
+        musicBtn.style.display = "block";
+      }
+    });
+
+    window.addEventListener("beforeunload", () => {
+      bgMusic.pause();
+      bgMusic.currentTime = 0;
+    });
+
+    // ===================== ✅ BACK TO TOP BUTTON =====================
+    const backToTopBtn = document.getElementById("backToTop");
+
+    window.addEventListener("scroll", () => {
+      backToTopBtn.style.display = window.scrollY > 350 ? "block" : "none";
+    });
+
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // ===================== YOUR ORIGINAL SLIDESHOW CODE =====================
+    const mainImages = [
+      'Images/Image.jpeg',
+      'Images/Paris(1).jpeg',
+      'Images/Paris(4).jpeg',
+      'Images/Paris(5).jpeg',
+      'Images/Paris(7).jpeg',
+      'Images/Coder(8).jpg',
+    ];
+
+    let mainIdx = 0;
+    let mainTimer;
+    const rightOrder = mainImages.map((_, i) => i);
+    const leftOrder  = [0, ...mainImages.slice(1).map((_, i) => mainImages.length - 1 - i)];
+
+    function showMainImage(idx) {
+      const el = document.getElementById('main-img');
+      el.style.opacity = 0;
+      setTimeout(() => {
+        el.src = mainImages[idx];
+        el.onload = () => { el.style.opacity = 1; };
+      }, 300);
+    }
+    function nextMainImage() {
+      let order = rightOrder;
+      let i = order.indexOf(mainIdx);
+      mainIdx = order[(i+1)%order.length];
+      showMainImage(mainIdx);
+      resetMainTimer();
+    }
+    function prevMainImage() {
+      let order = leftOrder;
+      let i = order.indexOf(mainIdx);
+      mainIdx = order[(i+1)%order.length];
+      showMainImage(mainIdx);
+      resetMainTimer();
+    }
+    function autoMainImage() {
+      nextMainImage();
+      mainTimer = setTimeout(autoMainImage, 5000);
+    }
+    function resetMainTimer() {
+      clearTimeout(mainTimer);
+      mainTimer = setTimeout(autoMainImage, 5000);
+    }
+    document.getElementById('main-prev').onclick = prevMainImage;
+    document.getElementById('main-next').onclick = nextMainImage;
+    showMainImage(mainIdx);
+    mainTimer = setTimeout(autoMainImage, 5000);
+
+    // --- Food Card ---
+    const foodMediaArr = ['Images/Food(1).jpeg','Images/Food(2).jpeg'];
+    let foodIdx = 0, foodTimer;
+    function renderFood(idx) {
+      const el = document.getElementById('food-media');
+      el.innerHTML = `<img src="${foodMediaArr[idx]}" alt="Food">`;
+    }
+    function nextFood() { foodIdx = (foodIdx + 1) % foodMediaArr.length; renderFood(foodIdx); resetFoodTimer(); }
+    function prevFood() { foodIdx = (foodIdx - 1 + foodMediaArr.length) % foodMediaArr.length; renderFood(foodIdx); resetFoodTimer(); }
+    function resetFoodTimer() { clearInterval(foodTimer); foodTimer = setInterval(nextFood, 5000); }
+    document.getElementById('food-prev').onclick = prevFood;
+    document.getElementById('food-next').onclick = nextFood;
+    renderFood(foodIdx); foodTimer = setInterval(nextFood, 5000);
+
+    // --- Cell Group Card (supports image+video) ---
+    const cellMediaArr = [
+      'Images/Cell group(1).jpeg',
+      'Videos/Cell group video(1).mp4',
+      'Images/Cell group(2).jpeg',
+      'Videos/Cell group video(2).mp4',
+      'Images/Cell group(3).jpeg',
+      'Videos/Cell group video(3).mp4',
+      'Images/Cell group(4).jpeg',
+      'Videos/Cell group video(4).mp4',
+      'Images/Cell group(5).jpeg',
+    ];
+    let cellIdx = 0, cellTimer;
+    function renderCell(idx) {
+      const file = cellMediaArr[idx];
+      const el = document.getElementById('cell-media');
+      if (file.endsWith('.mp4')) {
+        el.innerHTML = `<video src="${file}" controls autoplay loop muted></video>`;
+      } else {
+        el.innerHTML = `<img src="${file}" alt="Cell Group">`;
+      }
+    }
+    function nextCell() { cellIdx = (cellIdx + 1) % cellMediaArr.length; renderCell(cellIdx); resetCellTimer(); }
+    function prevCell() { cellIdx = (cellIdx - 1 + cellMediaArr.length) % cellMediaArr.length; renderCell(cellIdx); resetCellTimer(); }
+    function resetCellTimer() { clearInterval(cellTimer); cellTimer = setInterval(nextCell, 9000); }
+    document.getElementById('cell-prev').onclick = prevCell;
+    document.getElementById('cell-next').onclick = nextCell;
+    renderCell(cellIdx); cellTimer = setInterval(nextCell, 9000);
+
+    // --- Cafe Card ---
+    const cafeMediaArr = ['Images/Cafe(1).jpeg','Images/Cafe(2).jpeg','Images/Cafe(3).jpeg','Images/Cafe(4).jpeg','Images/Cafe(5).jpeg','Images/Cafe(6).jpeg'];
+    let cafeIdx = 0, cafeTimer;
+    function renderCafe(idx) { document.getElementById('cafe-media').innerHTML = `<img src="${cafeMediaArr[idx]}" alt="Cafe">`; }
+    function nextCafe() { cafeIdx = (cafeIdx + 1) % cafeMediaArr.length; renderCafe(cafeIdx); resetCafeTimer(); }
+    function prevCafe() { cafeIdx = (cafeIdx - 1 + cafeMediaArr.length) % cafeMediaArr.length; renderCafe(cafeIdx); resetCafeTimer(); }
+    function resetCafeTimer() { clearInterval(cafeTimer); cafeTimer = setInterval(nextCafe, 5000); }
+    document.getElementById('cafe-prev').onclick = prevCafe;
+    document.getElementById('cafe-next').onclick = nextCafe;
+    renderCafe(cafeIdx); cafeTimer = setInterval(nextCafe, 5000);
+
+    // --- Nature Card ---
+    const natureMediaArr = ['Images/Nature(1).jpeg','Images/Nature(2).jpeg','Images/Nature(3).jpeg','Images/Nature(4).jpeg','Images/Nature(5).jpeg','Images/Nature(6).jpeg','Images/Nature(7).jpeg','Images/Nature(8).jpeg'];
+    let natureIdx = 0, natureTimer;
+    function renderNature(idx) { document.getElementById('nature-media').innerHTML = `<img src="${natureMediaArr[idx]}" alt="Nature">`; }
+    function nextNature() { natureIdx = (natureIdx + 1) % natureMediaArr.length; renderNature(natureIdx); resetNatureTimer(); }
+    function prevNature() { natureIdx = (natureIdx - 1 + natureMediaArr.length) % natureMediaArr.length; renderNature(natureIdx); resetNatureTimer(); }
+    function resetNatureTimer() { clearInterval(natureTimer); natureTimer = setInterval(nextNature, 5000); }
+    document.getElementById('nature-prev').onclick = prevNature;
+    document.getElementById('nature-next').onclick = nextNature;
+    renderNature(natureIdx); natureTimer = setInterval(nextNature, 5000);
+
+    const backgrounds = [
+      "url('Images/Website-background.jpg')",
+      "url('Images/blue-background.jpg')"
+    ];
+    let bgIdx = 0;
+    setInterval(() => {
+      bgIdx = (bgIdx + 1) % backgrounds.length;
+      document.body.style.backgroundImage = backgrounds[bgIdx];
+    }, 5000);
+  </script>
+</body>
+</html>

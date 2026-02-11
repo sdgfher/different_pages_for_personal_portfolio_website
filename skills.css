@@ -1,0 +1,320 @@
+*{
+    box-sizing: border-box;
+    margin: 0; 
+    padding: 0;
+} 
+
+body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #fff;
+      min-height: 100vh;
+      background: url('Skills/Mountain_scenery.jpg') center/cover no-repeat fixed;
+      transition: background-image 1.2s cubic-bezier(0.25,0.1,0.25,1);
+    }
+    nav { background-color: #004d66; padding: 0; }
+    .top-nav {
+      display: flex;
+      align-items: center;
+      height: 100px;
+      max-width: 1900px;
+      margin: 0 auto;
+      padding: 0 24px;
+      gap: 36px;
+    }
+    .nav-logo { display: flex; align-items: center; justify-content: flex-start; flex: 0 0 auto; }
+    .oval-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 64px;
+      width: 140px;
+      min-width: 140px;
+      min-height: 64px;
+      background: #fff;
+      border-radius: 100px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+      border: 2.5px solid #fff;
+      transition: box-shadow 0.2s;
+      margin-right: 24px;
+      text-decoration: none;
+    }
+    .oval-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      padding: 6px 10px;
+    }
+    .nav-links { flex: 1; display: flex; justify-content: center; align-items: center; }
+    .nav-links ul {
+      display: flex;
+      align-items: center;
+      gap: 60px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      height: 88px;
+      background: none;
+    }
+    .nav-links ul li a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.19rem;
+      height: 64px;
+      min-width: 120px;
+      padding: 0 24px;
+      border-radius: 40px;
+      transition: background 0.17s, color 0.17s;
+      text-align: center;
+      letter-spacing: 0.3px;
+    }
+    .nav-links ul li a.active { background: #ffcc00; color: #222; }
+    .nav-links ul li a:hover { background: #ffcc00; color: #1a2b33; }
+
+    .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+
+    .skills-carousel-bg {
+      margin-bottom: 60px;
+      margin-top: 36px;
+      display: flex;
+      align-items: stretch;
+      min-height: 340px;
+      background: transparent;
+      box-shadow: none;
+      border-radius: 0;
+    }
+    .skills-carousel-left {
+      flex: 1.1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      min-width: 330px;
+      max-width: 480px;
+    }
+    .skills-carousel-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      height: 100%;
+      width: 100%;
+    }
+    .skills-carousel-img {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .skills-carousel-img img {
+      width: 100%;
+      max-width: 440px;
+      height: 280px;
+      object-fit: cover;
+      background: #e8e9ff;
+      display: block;
+      border-radius: 0;
+      box-shadow: none;
+      border: none;
+      transition: opacity 0.25s ease;
+    }
+    .skills-carousel-arrows {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      margin-top: 32px;
+    }
+    .carousel-arrow-btn {
+      font-size: 2.2rem;
+      padding: 8px 34px;
+      background: #f8fafc;
+      color: #264070;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+      transition: background 0.17s, color 0.17s, transform 0.13s;
+      outline: none;
+      font-weight: bold;
+      line-height: 1;
+    }
+    .carousel-arrow-btn:active {
+      background: #ffcc00;
+      color: #000;
+      transform: scale(0.95);
+    }
+    .skills-carousel-content {
+      flex: 2.5;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: left;
+      padding: 0 48px;
+    }
+    .skills-carousel-content h1 {
+      font-size: 3rem;
+      color: rgb(173, 216, 230);
+      margin-bottom: 22px;
+      font-weight: bold;
+      transition: opacity 0.25s ease;
+    }
+    .skills-carousel-content p {
+      font-size: 1.5rem;
+      color: yellow;
+      line-height: 1.6;
+      font-weight: 400;
+      transition: opacity 0.25s ease;
+    }
+
+    .awards-row {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 40px;
+      margin: 40px 0 20px 0;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .award-card {
+      background: #fff;
+      color: #222;
+      border-radius: 20px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+      padding: 30px 18px 18px 18px;
+      flex: 1 1 300px;
+      max-width: 340px;
+      min-width: 260px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      margin: 0 0 20px 0;
+    }
+
+    .award-img-wrap {
+      width: 120px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      position: relative;
+    }
+
+    .award-img-link{
+      display:block;
+      width:100%;
+      height:100%;
+      border-radius: 15px;
+      overflow:hidden;
+    }
+
+    .award-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 15px;
+      border: 2px solid #eee;
+      background: #fafafa;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      display: block;
+      transition: opacity 0.2s;
+      cursor: pointer;
+    }
+
+    .award-arrows-row {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 32px;
+      margin: 10px 0 8px 0;
+    }
+
+    .award-arrow {
+      font-size: 2rem;
+      background: #e8e8ff;
+      color: #264070;
+      border: none;
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+      transition: background 0.15s, color 0.15s, transform 0.1s;
+      z-index: 3;
+      opacity: 0.85;
+    }
+    .award-arrow:active {
+      background: #ffcc00;
+      color: #000;
+      transform: scale(0.95);
+    }
+
+    .award-title {
+      font-size: 1.33rem;
+      font-weight: bold;
+      margin-bottom: 8px;
+      text-align: center;
+      color: #005b82;
+    }
+
+    .award-desc {
+      font-size: 1.04rem;
+      color: #444;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 1000px) {
+      .oval-logo { margin-bottom: 8px; }
+      .awards-row { gap: 20px; }
+    }
+    @media (max-width: 850px) {
+      .awards-row { flex-direction: column; align-items: center; }
+      .award-card { max-width: 95vw; width: 95vw; }
+      .skills-carousel-bg { flex-direction: column; }
+      .skills-carousel-content { padding: 18px 0; text-align: center; }
+    }
+    @media (max-width: 600px) {
+      .oval-logo { height: 44px; width: 80px; min-width: 80px; }
+      .oval-logo img { padding: 4px 8px;}
+      .skills-carousel-img img { width: 96vw; height: 120px; }
+      .skills-carousel-content h1 { font-size: 1.25rem;}
+      .skills-carousel-content p { font-size: 0.93rem;}
+      .skills-carousel-arrows { gap: 12vw;}
+      .carousel-arrow-btn { font-size: 1.38rem; padding: 8px 16px;}
+    }
+
+    #backToTop {
+      position: fixed;
+      right: 22px;
+      bottom: 24px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: none;
+      background: #ffcc00;
+      color: #222;
+      font-size: 22px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+      display: none;
+      z-index: 9999;
+      transition: transform 0.18s, opacity 0.18s;
+    }
+    #backToTop:hover { transform: translateY(-3px); } 

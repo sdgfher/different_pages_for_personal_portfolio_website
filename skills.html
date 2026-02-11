@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thaddaeus Portfolio - Skills</title> 
+  <link rel="stylesheet" href="css/skills.css"> 
+  <link rel="stylesheet" href="Common styling file/style.css">
+</head>
+
+<body>
+
+  <audio id="bgMusic" preload="auto">
+    <source src="Music/BLACKPINK.mp3" type="audio/mpeg">
+  </audio>
+
+  <nav>
+    <div class="top-nav">
+      <div class="nav-logo">
+        <a href="index.html" class="oval-logo" title="Back to home">
+          <img src="Images/Logo.png" alt="Thaddaeus Logo">
+        </a>
+      </div>
+      <div class="nav-links">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="skills.html" class="active">Skills</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="skills-carousel-bg">
+      <div class="skills-carousel-left">
+        <div class="skills-carousel-stack">
+          <div class="skills-carousel-img">
+            <img id="skills-carousel-img" src="Skills/Friends(1).jpeg" alt="Skills Carousel">
+          </div>
+          <div class="skills-carousel-arrows">
+            <button class="carousel-arrow-btn" id="skills-carousel-left" title="Previous">&#8592;</button>
+            <button class="carousel-arrow-btn" id="skills-carousel-right" title="Next">&#8594;</button>
+          </div>
+        </div>
+      </div>
+      <div class="skills-carousel-content">
+        <h1 id="skills-carousel-title">Hello, I'm Thaddaeus</h1>
+        <p id="skills-carousel-desc">
+          I am talented in singing. I aspire to be a professional singer who creates and sings beautiful and melodious songs with my friends
+        </p>
+      </div>
+    </div>
+
+    <h2 style="text-align:center;color:pink;margin-bottom:30px;">Will be showing my awards</h2>
+    <p style="text-align:center;color: yellow;font-size:1.17rem;max-width:700px;margin:0 auto 24px;">
+      I will be showing some of my awards, ranging from swimming, studies, ABRSM graded examination and my innovative slides of improving Grabfood website
+    </p>
+
+    <div class="awards-row">
+      <div class="award-card">
+        <div class="award-img-wrap">
+          <img class="award-img" src="Skills/Swimming.jpeg" alt="Swimming Award">
+        </div>
+        <div class="award-title">Swimming Champion</div>
+        <div class="award-desc">
+          Awarded for clinching gold in the inter-school swimming competition for 800m freestyle and breathstroke.
+        </div>
+      </div>
+
+      <div class="award-card">
+        <div class="award-img-wrap">
+          <img class="award-img" id="studies-img" src="Skills/Studies.jpeg" alt="Academic Award">
+        </div>
+        <div class="award-arrows-row">
+          <button class="award-arrow" id="studies-left">&#8592;</button>
+          <button class="award-arrow" id="studies-right">&#8594;</button>
+        </div>
+        <div class="award-title">Academic Excellence</div>
+        <div class="award-desc">
+          Recognized for outstanding results in school examinations and consistent academic excellence.
+        </div>
+      </div>
+
+      <div class="award-card">
+        <div class="award-img-wrap">
+          <img class="award-img" id="abrsm-img" src="Skills/ABRSM.jpeg" alt="ABRSM Award">
+        </div>
+        <div class="award-arrows-row">
+          <button class="award-arrow" id="abrsm-left">&#8592;</button>
+          <button class="award-arrow" id="abrsm-right">&#8594;</button>
+        </div>
+        <div class="award-title">ABRSM Distinction</div>
+        <div class="award-desc">
+          Achieved distinction in ABRSM Grade 2 Singing Exam, demonstrating musical talent and proficiency.
+        </div>
+      </div>
+    </div>
+
+    <div class="awards-row">
+      <div class="award-card">
+        <div class="award-img-wrap">
+          <a class="award-img-link"
+             href="https://www.canva.com/design/DAGXKf_er74/bcm-ol1M9D1akEs2ze2nvQ/edit"
+             target="_blank" rel="noopener noreferrer"
+             title="Open Canva (GrabFood Slides)">
+            <img class="award-img" id="website-img" src="Skills/1.jpg" alt="Improving Grabfood website">
+          </a>
+        </div>
+        <div class="award-arrows-row">
+          <button class="award-arrow" id="website-left">&#8592;</button>
+          <button class="award-arrow" id="website-right">&#8594;</button>
+        </div>
+        <div class="award-title">Creating creative and innovative slides</div>
+        <div class="award-desc">
+          Showcasing my slides that I created to enhance Grabfood Website to be better.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button id="backToTop" title="Back to Top">⬆</button>
+
+  <script>
+    const bgMusic = document.getElementById("bgMusic");
+    bgMusic.loop = false;
+    bgMusic.volume = 0.6;
+
+    window.addEventListener("load", async () => {
+      try { await bgMusic.play(); }
+      catch (e) { console.log("Autoplay blocked by browser."); }
+    });
+
+    window.addEventListener("beforeunload", () => {
+      bgMusic.pause();
+      bgMusic.currentTime = 0;
+    });
+
+    function setupSlideshow({ imgEl, imgs, leftBtn, rightBtn, intervalMs = 5000 }) {
+      let idx = 0;
+      let timer = null;
+
+      function show(i) {
+        imgEl.style.opacity = 0.2;
+        setTimeout(() => {
+          imgEl.src = imgs[i];
+          imgEl.onload = () => { imgEl.style.opacity = 1; };
+        }, 120);
+      }
+
+      function next() { idx = (idx + 1) % imgs.length; show(idx); }
+      function prev() { idx = (idx - 1 + imgs.length) % imgs.length; show(idx); }
+
+      function resetTimer() {
+        clearInterval(timer);
+        timer = setInterval(next, intervalMs);
+      }
+
+      leftBtn.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); prev(); resetTimer(); });
+      rightBtn.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); next(); resetTimer(); });
+
+      resetTimer();
+    }
+
+    const skillsCarouselData = [
+      { img: "Skills/Friends(1).jpeg", title: "Hello, I'm Thaddaeus", desc: "I am talented in singing. I aspire to be a professional singer who creates and sings beautiful and melodious songs with my friends." },
+      { img: "Skills/Friends.jpeg", title: "With Friends", desc: "I always enjoy group performances and celebrating our successes together, both on stage and off stage!" },
+      { img: "Skills/Skills(1).jpeg", title: "Contributions that I made", desc: "This shows the contributions that I contributed to my school choir when I am in secondary school." },
+      { img: "Skills/Skills(2).jpeg", title: "My testimonial", desc: "This shows the comments of how I performed in my school choir and efforts that I contributed." },
+      { img: "Skills/Skills(3).jpeg", title: "My school choir", desc: "This shows the picture of my school choir performing during LimeLight (major event)." },
+      { img: "Skills/Skills(4).jpeg", title: "A picture of Esplanade", desc: "This shows the picture of my school choir performing at Esplanade during our LimeLight performance." },
+      { img: "Skills/Teacher(1).jpeg", title: "Outside choir competition", desc: "This shows the picture of my outside choir performing during a choir competition (major competition)." },
+      { img: "Skills/Teacher(2).jpeg", title: "Before the competition", desc: "This shows the picture of myself being very ready, energetic and confident for the competition." },
+      { img: "Skills/Teacher(3).jpeg", title: "After competition (teacher)", desc: "This shows the picture of myself happily taking picture with my outside choir teacher after the competition." },
+      { img: "Skills/Teacher(4).jpeg", title: "After competition (mother)", desc: "This shows the picture of myself happily taking picture with my beloved mother after the competition." },
+      { img: "Skills/Teacher.jpeg", title: "Singing process", desc: "This shows myself singing in tune and in beat while the outside choir teacher plays the piano." }
+    ];
+
+    let carouselIdx = 0;
+    const imgElMain = document.getElementById('skills-carousel-img');
+    const titleEl = document.getElementById('skills-carousel-title');
+    const descEl = document.getElementById('skills-carousel-desc');
+
+    function showCarousel(idx) {
+      imgElMain.style.opacity = 0;
+      titleEl.style.opacity = 0;
+      descEl.style.opacity = 0;
+
+      setTimeout(() => {
+        imgElMain.src = skillsCarouselData[idx].img;
+        titleEl.textContent = skillsCarouselData[idx].title;
+        descEl.textContent = skillsCarouselData[idx].desc;
+
+        imgElMain.onload = () => {
+          imgElMain.style.opacity = 1;
+          titleEl.style.opacity = 1;
+          descEl.style.opacity = 1;
+        };
+      }, 200);
+    }
+
+    function nextImage() { carouselIdx = (carouselIdx + 1) % skillsCarouselData.length; showCarousel(carouselIdx); }
+    function prevImage() { carouselIdx = (carouselIdx - 1 + skillsCarouselData.length) % skillsCarouselData.length; showCarousel(carouselIdx); }
+
+    let carouselTimer = setInterval(nextImage, 5000);
+    function resetCarouselTimer() { clearInterval(carouselTimer); carouselTimer = setInterval(nextImage, 5000); }
+
+    document.getElementById('skills-carousel-left').addEventListener("click", () => { prevImage(); resetCarouselTimer(); });
+    document.getElementById('skills-carousel-right').addEventListener("click", () => { nextImage(); resetCarouselTimer(); });
+
+    const backgrounds = ["url('Skills/Mountain_scenery.jpg')", "url('Skills/Background.jpg')"];
+    let bgIdx = 0;
+    setInterval(() => {
+      bgIdx = (bgIdx + 1) % backgrounds.length;
+      document.body.style.backgroundImage = backgrounds[bgIdx];
+    }, 5000);
+
+    setupSlideshow({
+      imgEl: document.getElementById('studies-img'),
+      imgs: ["Skills/Studies.jpeg", "Skills/Studies(1).jpeg", "Skills/Studies(2).jpeg"],
+      leftBtn: document.getElementById('studies-left'),
+      rightBtn: document.getElementById('studies-right')
+    });
+
+    setupSlideshow({
+      imgEl: document.getElementById('abrsm-img'),
+      imgs: ["Skills/ABRSM.jpeg", "Skills/ABRSM(1).jpeg"],
+      leftBtn: document.getElementById('abrsm-left'),
+      rightBtn: document.getElementById('abrsm-right')
+    });
+
+    setupSlideshow({
+      imgEl: document.getElementById('website-img'),
+      imgs: ["Skills/1.jpg","Skills/2.jpg","Skills/3.jpg","Skills/4.jpg","Skills/5.jpg","Skills/6.jpg","Skills/7.jpg"],
+      leftBtn: document.getElementById('website-left'),
+      rightBtn: document.getElementById('website-right')
+    });
+
+    const backToTopBtn = document.getElementById("backToTop");
+    window.addEventListener("scroll", () => {
+      backToTopBtn.style.display = window.scrollY > 350 ? "block" : "none";
+    });
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+
+  <footer style="width: 100%; background: #f2f2f2; text-align: center; padding: 22px 0 20px 0; color: #222; font-size: 1.19rem; letter-spacing: 0.02em; box-shadow: 0 -1px 7px rgba(0,0,0,0.06); margin-top: 80px;">
+    &copy; 2026 Thaddaeus Hong. All rights reserved.
+  </footer>
+</body>
+</html>
